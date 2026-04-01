@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blood-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: blood-app
+  template:
+    metadata:
+      labels:
+        app: blood-app
+    spec:
+      containers:
+      - name: blood-app
+        image: 375474427948.dkr.ecr.us-east-1.amazonaws.com/blood-app:latest
+        ports:
+        - containerPort: 5000

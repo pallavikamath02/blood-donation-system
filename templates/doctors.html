@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<head>
+<title>Doctors</title>
+
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:0;}
+
+header{background:#b30000;color:white;padding:20px;text-align:center;}
+
+nav{background:#333;padding:10px;text-align:center;}
+
+nav a{color:white;margin:15px;text-decoration:none;}
+
+.container{width:80%;margin:auto;margin-top:30px;}
+
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+
+th{background:#b30000;color:white;padding:10px;}
+
+td{padding:10px;border:1px solid #ddd;text-align:center;}
+
+tr:nth-child(even){background:#f2f2f2;}
+
+input{padding:8px;margin:5px;}
+
+button{padding:8px 15px;background:#b30000;color:white;border:none;}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Blood Donation Management System</h1>
+</header>
+
+<nav>
+<a href="/">Home</a>
+<a href="/donors">Donors</a>
+<a href="/recipients">Recipients</a>
+<a href="/doctors">Doctors</a>
+</nav>
+
+<div class="container">
+
+<h2>Doctor List</h2>
+
+<form method="POST" action="/add_doctor">
+<input type="text" name="name" placeholder="Doctor Name" required>
+<input type="text" name="hospital" placeholder="Hospital" required>
+<button type="submit">Add Doctor</button>
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Hospital</th>
+</tr>
+
+{% for d in doctors %}
+<tr>
+<td>{{ d.id }}</td>
+<td>{{ d.name }}</td>
+<td>{{ d.hospital }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
