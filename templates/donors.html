@@ -63,12 +63,28 @@ color:#b30000;
 
 <div class="container">
 
-<h2>Welcome</h2>
+<h2>Donors</h2>
 
-<p>
-This portal manages blood donors, recipients and doctors.
-Use the navigation bar to manage records.
-</p>
+<table>
+<tr>
+<th>Name</th>
+<th>Blood Group</th>
+</tr>
+{% for donor in donors %}
+<tr>
+<td>{{ donor.name }}</td>
+<td>{{ donor.blood_group }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+
+<form action="/add_donor" method="post">
+<input type="text" name="name" placeholder="Name">
+<input type="text" name="blood_group" placeholder="Blood Group">
+<button type="submit">Add Donor</button>
+</form>
 
 </div>
 
